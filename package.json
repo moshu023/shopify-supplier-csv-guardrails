@@ -1,0 +1,28 @@
+{
+  "name": "shopify-supplier-csv-guardrails",
+  "version": "1.0.0",
+  "description": "Zero-dependency pre-flight validator, dirty vendor CSV benchmark suite, and Shopify Admin GraphQL 2025-10 Committed-stock-safe sync patterns.",
+  "type": "module",
+  "bin": {
+    "check-shopify-csv": "./bin/check-supplier-csv.mjs"
+  },
+  "scripts": {
+    "test": "node ./bin/check-supplier-csv.mjs ./fixtures/dirty-distributor-feed.csv"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/moshu023/shopify-supplier-csv-guardrails.git"
+  },
+  "homepage": "https://steadysku.com/tools/csv-checker",
+  "keywords": [
+    "shopify",
+    "shopify-inventory",
+    "csv-validator",
+    "3pl",
+    "graphql",
+    "stocky-alternative",
+    "ecommerce-ops"
+  ],
+  "author": "Moshu Labs <support@steadysku.com>",
+  "license": "MIT"
+}

@@ -1,0 +1,50 @@
+# Shopify Admin GraphQL 2025-10: Committed-Safe 3PL Inventory Sync
+#
+# Problem:
+#   Shopify tracks physical shelf stock using:
+#     On-Hand = Available + Committed + Reserved
+#   When a 3PL warehouse SFTP CSV reports physical shelf boxes (e.g. 12 units)
+#   and a legacy sync tool writes 12 into Shopify `available`, unshipped
+#   `Committed` orders (e.g. 5 units) and recent customer-service size swaps
+#   are exposed for sale a second time.
+#
+# Interactive simulator & payload generator:
+#   https://steadysku.com/tools/3pl-committed-stock-calculator
+# Full architecture guide:
+#   https://steadysku.com/guides/shopify-committed-vs-available-3pl-overselling-fix/
+
+mutation Sync3PLPhysicalOnHandSafely($input: InventorySetQuantitiesInput!) {
+  inventorySetQuantities(input: $input) {
+    inventoryAdjustmentGroup {
+      id
+      reason
+      changes {
+        name
+        delta
+        quantityAfterChange
+      }
+    }
+    userErrors {
+      code
+      field
+      message
+    }
+  }
+}
+
+# Variables example (Compare-and-Swap race guard enabled):
+# {
+#   "input": {
+#     "name": "on_hand",
+#     "reason": "correction",
+#     "ignoreCompareQuantity": false,
+#     "quantities": [
+#       {
+#         "inventoryItemId": "gid://shopify/InventoryItem/49102837412",
+#         "locationId": "gid://shopify/Location/71928374102",
+#         "quantity": 11,
+#         "compareQuantity": 14
+#       }
+#     ]
+#   }
+# }

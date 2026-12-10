@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shopify Supplier CSV Trap Benchmarks &amp; 3PL Committed Stock Guardrails</title>
+  <meta name="description" content="Open-source test fixtures, CLI pre-flight validator, and Shopify Admin GraphQL 2025-10 patterns for preventing supplier CSV zero-outs, Excel E+11 barcode truncation, and 3PL Committed stock oversells." />
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+      background: #f8fafc;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px 72px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.12);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #059669;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.02em; }
+    h2 { font-size: 20px; margin: 0 0 12px; }
+    p { color: #334155; margin: 0 0 14px; }
+    a { color: #059669; font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none !important;
+    }
+    .btn-primary { background: #090b10; color: #ffffff; }
+    .btn-secondary { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; }
+    pre {
+      background: #090b10;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    ul { padding-left: 20px; color: #334155; }
+    li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <span class="eyebrow">Open-Source Shopify Operations Reference</span>
+      <h1>Shopify Supplier CSV Trap Benchmarks &amp; 3PL GraphQL Guardrails</h1>
+      <p>
+        A zero-dependency pre-flight CSV test suite and Shopify Admin GraphQL (<code>2025-10</code>) reference maintained by the engineers behind <a href="https://steadysku.com/">SteadySKU</a>. Built to eliminate silent catalog zero-outs, Excel <code>E+11</code> barcode corruption, and 3PL <code>Committed</code> stock double-selling.
+      </p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://steadysku.com/tools/csv-checker/">Open Browser CSV/XLSX Trap Checker →</a>
+        <a class="btn btn-secondary" href="https://steadysku.com/tools/3pl-committed-stock-calculator/">3PL Committed Stock Simulator</a>
+        <a class="btn btn-secondary" href="https://apps.shopify.com/steadysku">SteadySKU on Shopify App Store</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2> Shopify Inventory &amp; 3PL Engineering Playbooks</h2>
+      <ul>
+        <li><a href="https://steadysku.com/guides/fix-shopify-csv-leading-zeros-scientific-notation/">Fix Shopify CSV Stripped Leading Zeros &amp; Excel E+11 Barcode Corruption</a></li>
+        <li><a href="https://steadysku.com/guides/prevent-shopify-inventory-zero-out-supplier-csv/">How to Prevent Broken Supplier CSVs From Zeroing Out Your Shopify Store</a></li>
+        <li><a href="https://steadysku.com/guides/sync-supplier-pdf-price-lists-email-inventory-shopify/">How to Sync Supplier PDF Price Lists &amp; Email Stock Sheets to Shopify (Post-Stocky Sunset)</a></li>
+        <li><a href="https://steadysku.com/guides/shopify-committed-vs-available-3pl-overselling-fix/">Shopify Committed vs. Available Inventory: Stop 3PL Syncs From Overselling</a></li>
+        <li><a href="https://steadysku.com/solutions/3pl-committed-stock-sync/">3PL Warehouse Stock &amp; Split-Box Partial Fulfillment Architecture</a></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>CLI Benchmark Quick Start</h2>
+      <pre>git clone https://github.com/moshu023/shopify-supplier-csv-guardrails.git
+cd shopify-supplier-csv-guardrails
+node ./bin/check-supplier-csv.mjs ./fixtures/dirty-distributor-feed.csv</pre>
+      <p style="margin-top:14px;margin-bottom:0;">
+        Source code &amp; GraphQL payloads: <a href="https://github.com/moshu023/shopify-supplier-csv-guardrails">github.com/moshu023/shopify-supplier-csv-guardrails</a> · <a href="https://steadysku.com/guides/">All Engineering Guides</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

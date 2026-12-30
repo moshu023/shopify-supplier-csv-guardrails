@@ -11,7 +11,8 @@ Maintained by the engineering team behind **[SteadySKU: Supplier & 3PL Sync](htt
 If you want to test a real `.csv`, `.tsv`, or `.xlsx` vendor sheet right now in your browser (100% client-side execution):
 
 1. **[Shopify Supplier CSV & Excel Trap Checker](https://steadysku.com/tools/csv-checker/)**: Scans up to 50,000 rows locally for `>20%` zero-out cliffs, multi-warehouse duplicate SKUs, Excel `1.23E+11` barcode corruption, stripped leading zeros, negative backorders, and wholesale cost inversions, with 1-click sanitized UTF-8 CSV download.
-2. **[Shopify 3PL Committed vs. On-Hand Oversell Simulator](https://steadysku.com/tools/3pl-committed-stock-calculator/)**: Models exact oversell exposure when 3PL shelf counts clobber unfulfilled Shopify `Committed` orders and generates copy-ready `inventorySetQuantities` GraphQL mutations.
+2. **[Shopify Stocky PO & Supplier Sheet to Inventory CSV Converter](https://steadysku.com/tools/stocky-po-to-shopify-csv/)**: Unpacks distributor case-pack cartons, guards baseline `Cost per item` against temporary vendor promos, reprices compressed margins to `.99` with `retag-YYYY-MM-DD` POS shelf-label flags, and downloads ready-to-import Shopify Inventory CSVs.
+3. **[Shopify 3PL Committed vs. On-Hand Oversell Simulator](https://steadysku.com/tools/3pl-committed-stock-calculator/)**: Models exact oversell exposure when 3PL shelf counts clobber unfulfilled Shopify `Committed` orders and generates copy-ready `inventorySetQuantities` GraphQL mutations.
 
 ---
 
@@ -29,6 +30,12 @@ Scan any distributor CSV file before importing into Shopify Admin:
 
 ```bash
 node ./bin/check-supplier-csv.mjs ./path/to/vendor-feed.csv
+```
+
+Or import the zero-dependency Go guardrail package ([pkg.go.dev reference](https://pkg.go.dev/github.com/moshu023/shopify-supplier-csv-guardrails)):
+
+```bash
+go get github.com/moshu023/shopify-supplier-csv-guardrails@v1.0.0
 ```
 
 ---
@@ -54,6 +61,7 @@ For hands-free daily sync from supplier **CSVs, multi-tab Excel workbooks, PDF p
 - **Engineering Guides & Comparisons**:
   - [All Shopify Inventory & 3PL Guides](https://steadysku.com/guides/)
   - [Stock Sync Alternative & Pricing Breakdown](https://steadysku.com/compare/stock-sync-alternative/)
+  - [Stock Sync Modular Pricing Calculator (2026)](https://steadysku.com/compare/stock-sync-pricing/)
   - [EZ Inventory + EZ Fulfill All-in-One Alternative](https://steadysku.com/compare/ez-inventory-alternative/)
   - [Matrixify vs. Guarded Daily Supplier Sync](https://steadysku.com/compare/matrixify-vs-steadysku/)
 
